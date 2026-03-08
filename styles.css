@@ -1,0 +1,432 @@
+:root {
+  --text-color: #333;
+  --bg-color: transparent;
+  --input-bg: rgba(255, 255, 255, 0.4);
+  --input-focus-bg: rgba(255, 255, 255, 0.6);
+  --border-radius: 12px;
+  --padding: 16px;
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --accent-color: #0066cc;
+  --sub-text: gray;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text-color: #eee;
+    --input-bg: rgba(0, 0, 0, 0.3);
+    --input-focus-bg: rgba(0, 0, 0, 0.5);
+    --accent-color: #66b3ff;
+    --sub-text: #a0a0a0;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  overflow: hidden;
+  /* Prevent scrollbar */
+  border-radius: var(--border-radius);
+  user-select: none;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Row 1: Controls */
+#controls-container {
+  display: flex;
+  justify-content: center;
+  /* Center horizontally */
+  align-items: center;
+  position: relative;
+  padding: 16px 16px 4px 16px;
+  -webkit-app-region: drag;
+  /* Allow dragging from here */
+  font-size: 16px;
+}
+
+select {
+  -webkit-app-region: no-drag;
+  appearance: none;
+  background: transparent;
+  color: var(--text-color);
+  border: none;
+  padding: 4px 8px;
+  font-size: 16px;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+}
+
+select:focus {
+  outline: none;
+  border: none;
+}
+
+#controls-container span {
+  margin: 0 16px;
+  opacity: 0.5;
+  font-size: 16px;
+}
+
+#settings-btn {
+  position: absolute;
+  right: 16px;
+  -webkit-app-region: no-drag;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+#settings-btn:hover {
+  opacity: 1;
+}
+
+/* Row 2: Search */
+#search-container {
+  padding: 4px 16px 12px 16px;
+  -webkit-app-region: no-drag;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#search-input {
+  flex: 1;
+  box-sizing: border-box;
+  font-size: 32px;
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  color: var(--text-color);
+  outline: none;
+  font-weight: 300;
+}
+
+#search-btn {
+  -webkit-app-region: no-drag;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 26px;
+  color: var(--text-color);
+  opacity: 0.35;
+  padding: 0 4px;
+  line-height: 1;
+  transition: opacity 0.15s;
+  flex-shrink: 0;
+}
+
+#search-btn:hover {
+  opacity: 0.85;
+}
+
+#search-input::placeholder {
+  color: rgba(128, 128, 128, 0.3);
+}
+
+/* Result Area */
+#result-container {
+  padding: 0 20px 20px 20px;
+  -webkit-app-region: no-drag;
+  user-select: text;
+}
+
+#loading {
+  padding: 10px 20px;
+  font-size: 12px;
+  color: var(--sub-text);
+  font-style: italic;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid rgba(128, 128, 128, 0.2);
+  margin: 16px 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Typo Suggestion */
+#did-you-mean {
+  color: var(--accent-color);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+#did-you-mean a {
+  color: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Meaning */
+.meaning-group {
+  margin-bottom: 8px;
+}
+
+.meaning {
+  margin: 4px 0;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.orig-color {
+  font-weight: 400;
+  color: var(--sub-text);
+  font-size: 14px;
+}
+
+.trans-color {
+  font-weight: 500;
+  font-size: 20px;
+}
+
+/* Examples */
+.example-group {
+  margin-bottom: 16px;
+}
+
+.example-translation {
+  margin: 0 0 4px 0;
+  font-size: 12px;
+  color: var(--sub-text);
+}
+
+.example-original {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+/* Settings Modal */
+#settings-modal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  -webkit-app-region: no-drag;
+  z-index: 100;
+  border-radius: var(--border-radius);
+}
+
+#settings-modal h3 {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+#api-key-input {
+  width: 70%;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  margin-bottom: 16px;
+  outline: none;
+}
+
+#settings-modal button {
+  padding: 6px 16px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  margin: 0 4px;
+  background: var(--accent-color);
+  color: white;
+  font-weight: 500;
+}
+
+#close-settings-btn {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.settings-desc {
+  font-size: 12px;
+  margin-bottom: 8px;
+  margin-top: 16px;
+  opacity: 0.8;
+  width: 70%;
+  text-align: left;
+}
+
+.settings-desc:first-of-type {
+  margin-top: 0;
+}
+
+.save-dir-container {
+  display: flex;
+  width: 70%;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+#csv-dir-input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  outline: none;
+  font-size: 12px;
+}
+
+#select-dir-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 12px;
+}
+
+/* ──── History Panel ──── */
+#history-panel {
+  -webkit-app-region: no-drag;
+  user-select: text;
+}
+
+.history-section {
+  padding: 4px 20px 8px 20px;
+}
+
+.history-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.45;
+  margin-bottom: 4px;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  gap: 10px;
+  transition: background 0.12s;
+}
+
+.history-item:hover,
+.history-item.selected {
+  background: rgba(128, 128, 128, 0.15);
+}
+
+.history-item-words {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-item-orig {
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-item-trans {
+  font-size: 12px;
+  opacity: 0.55;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-pin-icon {
+  font-size: 14px;
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+.history-item.pinned .history-pin-icon {
+  opacity: 1;
+  color: var(--accent-color);
+}
+
+#result-container {
+  padding: 0 0 16px 0;
+  overflow-y: auto;
+  flex: 1;
+  -webkit-app-region: no-drag;
+  user-select: text;
+}
+
+/* Dictionary Styling */
+.dict-block {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background 0.2s ease;
+  font-weight: 400;
+  /* Force normal weight */
+}
+
+.dict-block:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.dict-block:last-child {
+  border-bottom: none;
+}
+
+.dict-title {
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 8px;
+  opacity: 0.6;
+}
+
+.dict-definition {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-color);
+  opacity: 0.95;
+}
+
+.dict-definition strong {
+  color: var(--text-color);
+  font-weight: 700;
+  opacity: 1;
+}
+
+/* ──── Sentence result ──── */
+#sentence-result {
+  padding: 6px 20px 14px 20px;
+  -webkit-app-region: no-drag;
+  user-select: text;
+}
+
+#sentence-translation {
+  font-size: 18px;
+  line-height: 1.55;
+  font-weight: 400;
+  margin: 0;
+}

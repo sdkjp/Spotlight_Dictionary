@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Spotlight Translator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div id="app">
+        <div id="controls-container">
+            <select id="source-lang">
+                <option value="English">English</option>
+                <option value="Japanese">Japanese</option>
+                <option value="Spanish">Spanish</option>
+                <option value="French">French</option>
+                <option value="Chinese">Chinese</option>
+                <option value="Korean">Korean</option>
+            </select>
+            <span>→</span>
+            <select id="target-lang">
+                <option value="Japanese">Japanese</option>
+                <option value="English">English</option>
+                <option value="Spanish">Spanish</option>
+                <option value="French">French</option>
+                <option value="Chinese">Chinese</option>
+                <option value="Korean">Korean</option>
+            </select>
+
+            <button id="settings-btn" title="Settings">⚙️</button>
+        </div>
+
+        <div id="search-container">
+            <input type="text" id="search-input" placeholder="Search..." autofocus>
+        </div>
+
+        <!-- History Panel (shown on ArrowDown) -->
+        <div id="history-panel" class="hidden">
+            <div id="history-pinned" class="history-section hidden">
+                <div class="history-section-label">📌 Pinned</div>
+                <div id="history-pinned-list"></div>
+            </div>
+            <div id="history-recent" class="history-section hidden">
+                <div class="history-section-label">Recent</div>
+                <div id="history-recent-list"></div>
+            </div>
+        </div>
+
+        <div id="loading" class="hidden">
+            Searching dictionaries...
+        </div>
+
+        <div id="result-container" class="hidden">
+            <!-- Dynamic dictionary results will be injected here -->
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="hidden">
+        <div class="settings-content">
+            <h3>Settings</h3>
+            <div class="settings-group">
+                <label>CSV Save Directory:</label>
+                <div class="csv-input-row">
+                    <input type="text" id="csv-dir-input" readonly placeholder="Default: ~/.spotlight-translator/">
+                    <button id="select-dir-btn">Choose...</button>
+                </div>
+            </div>
+            <div class="settings-actions">
+                <button id="close-settings-btn" class="secondary">Cancel</button>
+                <button id="save-settings-btn" class="primary">Save</button>
+            </div>
+        </div>
+    </div>
+    <script src="renderer.js"></script>
+</body>
+
+</html>

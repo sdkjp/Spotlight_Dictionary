@@ -1,0 +1,10 @@
+node_modules/
+release-builds/
+dist/
+dict_lookup
+.DS_Store
+.env
+settings.json
+history.csv
+history.json
+*.log

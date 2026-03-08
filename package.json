@@ -1,0 +1,17 @@
+{
+    "name": "spotlight-translator",
+    "version": "1.0.0",
+    "description": "A Spotlight-like translator using Electron",
+    "main": "main.js",
+    "scripts": {
+        "start": "electron ."
+    },
+    "dependencies": {
+        "@google/generative-ai": "^0.21.0",
+        "csv-writer": "^1.6.0"
+    },
+    "devDependencies": {
+        "electron": "^29.1.5",
+        "electron-packager": "^17.1.2"
+    }
+}
